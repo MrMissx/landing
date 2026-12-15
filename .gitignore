@@ -8,6 +8,7 @@ node_modules
 !.env.example
 .wrangler
 .cloudflare
+.hermes
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 lode/tmp/

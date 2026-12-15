@@ -12,8 +12,8 @@ Scripts are preprocessed with **`vitePreprocess()`** from `@sveltejs/vite-plugin
 graph TD
   subgraph Layout["+layout.svelte"]
     A[Analytics] --- TT[ThemeToggle]
-    CH[children] --- SH[ScrollHome]
-    NB[NavigationButton] --- HB[HelperButton]
+    CH[children]
+    HD[Header pill + scroll-spy] --- FT[Footer]
   end
   L[vite.config.ts] -->|adapter| CF[Cloudflare Worker]
   C[cloudflare.config.ts] -->|name/domains| CF
@@ -35,4 +35,4 @@ Env vars are declared once in `src/env.ts` with `defineEnvVars` (`public: true`)
 
 ## Global layout (`src/routes/+layout.svelte`)
 
-The layout owns all SEO head tags: `<title>` is `Gaung Ramadhan` on `/` and `Gaung Ramadhan | <path>` elsewhere; description, canonical, OG, and Twitter meta are static. It imports `../app.css`, then renders, in order: `Analytics`, `ThemeToggle`, page children (`{@render children()}`), `ScrollHome`, `NavigationButton`, `HelperButton`. Pages therefore never mount their own navigation chrome — see [routes.md](routes.md) and [ui/components.md](../ui/components.md).
+The layout owns all SEO head tags: `<title>` is `Gaung Ramadhan` on `/` and `Gaung Ramadhan | <path>` elsewhere; description, canonical, OG, and Twitter meta are static. It imports `../app.css`, then renders, in order: `Analytics`, a fixed pill header (wordmark, anchor nav, `ThemeToggle`), page children (`{@render children()}`), and a mono footer. A `$effect` adds a scroll listener (header shrink) and an `IntersectionObserver` for scroll-spy nav state; `NAV` lists the section ids. `src/app.css` defines the palette tokens (`--bg`, `--ink`, `--muted`, `--line`, `--surface`, `--surface-2`, `--surface-3`, `--soft`, `--num`) for light and `.dark`, plus base typography (Bricolage Grotesque + JetBrains Mono), `.mono`, `.wrap`, focus ring, reduced-motion handling. See [routes.md](routes.md) and [ui/components.md](../ui/components.md).
