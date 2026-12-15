@@ -1,17 +1,14 @@
 # Component Inventory
 
-The 8 shared components in `src/lib/components/`. All are mounted globally by `+layout.svelte` except where noted.
+The 5 shared components in `src/lib/components/`.
 
-| Component                 | Mounted         | Purpose                                                   |
-| ------------------------- | --------------- | --------------------------------------------------------- |
-| `Analytics.svelte`        | layout          | Google Analytics (gtag) injection + SPA pageview tracking |
-| `ThemeToggle.svelte`      | layout          | Dark mode button + FOUC head script                       |
-| `NavigationButton.svelte` | layout          | Fixed bottom prev/next arrows across `MAIN_PAGE`          |
-| `ScrollHome.svelte`       | layout          | Fixed bottom-left "home" arrow                            |
-| `HelperButton.svelte`     | layout          | Fixed bottom-right "?" opening a floating link menu       |
-| `Social.svelte`           | `/` page        | Row of social icon links from `SOCIAL_LINKS`              |
-| `Stack.svelte`            | `/about` page   | Tech-stack icon grid from `STACKS`                        |
-| `Card.svelte`             | `/project` page | One project card; props spread from a `PROJECT` entry     |
+| Component            | Mounted         | Purpose                                                     |
+| -------------------- | --------------- | ----------------------------------------------------------- |
+| `Analytics.svelte`   | layout          | Google Analytics (gtag) injection + SPA pageview tracking   |
+| `ThemeToggle.svelte` | layout          | Dark mode button + FOUC head script; updates `isDarkMode`   |
+| `Social.svelte`      | `/` hero        | Pill links from `SOCIAL_LINKS`                              |
+| `Stack.svelte`       | `/` `#stack`    | Tech-stack chip grid from `STACKS` with icons               |
+| `Card.svelte`        | `/` `#projects` | One bento project tile; props spread from a `PROJECT` entry |
 
 ## Contracts
 
@@ -21,34 +18,23 @@ Activates only when `env.PUBLIC_GOOGLE_ANALYTICS` is set: injects `googletagmana
 
 ### ThemeToggle
 
-Inline head script resolves the theme (`localStorage.theme`, falling back to `prefers-color-scheme`) before paint; button toggles the `dark` class on `<html>`, updates `isDarkMode`, persists `localStorage.theme`. Details: [ui/theme.md](theme.md).
-
-### NavigationButton
-
-`$state` array `navButtonDisabled[prev, next]` derived in `$effect` from `$currentSection`: index 0 → prev hidden; `max-1` → next hidden; `-1` (off-menu) → both hidden. Disabled buttons get `opacity: 0` (still occupying space).
-
-### ScrollHome
-
-Visible when `$currentSection > 1 || $currentSection === -1`; click sets `currentSection` to 0 and `goto("/")`.
-
-### HelperButton
-
-Local `helperActive = $state(false)`; the trigger button uses a local `clickOutside` Svelte action (capture-phase document click listener) to close the menu. Menu links: status page, `/support`, blog.
+Inline head script resolves the theme (`localStorage.theme`, falling back to `prefers-color-scheme`) before paint; button toggles the `dark` class on `<html>`, updates the `isDarkMode` store, persists `localStorage.theme`. Tokens flip via `.dark` on `:root`. Details: [ui/theme.md](theme.md).
 
 ### Social
 
-`{#each SOCIAL_LINKS}` → external anchors (`rel="noopener noreferer nofollow"`, `aria-label`), icon rendered as `<it.icon>` with spread props from the virtual icon import.
+`{#each SOCIAL_LINKS}` → pill anchors (`rel="noopener noreferrer nofollow"`, `aria-label`), label text + `↗`.
 
 ### Stack
 
-Picks `iconDark` over `icon` when `$isDarkMode`; re-syncs `isDarkMode` from `<html>` class in `onMount`. Renders `<img src={...}>` from SVG asset imports (not inline SVG).
+Picks `iconDark` over `icon` when `$isDarkMode`; renders `<img src={...}>` from SVG asset imports. Chips are pill buttons with icon, label, and dot.
 
 ### Card
 
-Props: `{ title, description, url, source?, stacks }` — matches the `Project` interface, so `<Card {...it} />` spread works. `getParsedSource()` shortens GitHub URLs to `owner/repo`. Stacks render as pink pill badges.
+Props: `{ title, description, url, source?, stacks, variant?, span? }`. Root is a `<li class="cell s{span}">` wrapping an `<article>` tile; `variant` (`a`/`b`/`c`/`plain`) picks a surface tone, `span` (2/3/4) controls the 6-column bento footprint on desktop (single column ≤820px). Tags are a `<ul>`; `getParsedSource()` shortens GitHub URLs to `owner/repo`.
 
 ## Invariants
 
-- Floating buttons all use the global `.nav-button` class and `fixed` positioning (`bottom-5`/`bottom-14` + `right-5`/`right-14`); keep new chrome out of those corners.
-- Icon links always carry `aria-label` + `role="button"`; external links always `rel="noopener noreferer"` + `target="_blank"`.
+- External links always carry `rel="noopener noreferrer"` + `target="_blank"`; social links add `nofollow`.
+- Icon/decoration `aria-hidden`; controls have `aria-label`.
 - Content never hardcodes in components — it comes from `src/lib/constants/` (see [content/constants.md](../content/constants.md)).
+- Colors come from CSS variables in `src/app.css` (`--bg`, `--ink`, `--muted`, `--line`, `--surface*`, `--soft`, `--num`) — no raw hex in components.

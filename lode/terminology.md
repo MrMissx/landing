@@ -12,6 +12,7 @@ Repository of short domain terms used across this project and its Lode.
 - **iconDark** - Optional alternate SVG on a `Stack` entry shown when dark mode is active (used when the light icon is invisible on dark backgrounds, e.g. Next.js).
 - **Icon import** - `unplugin-icons` virtual module import; two equivalent syntaxes exist: `virtual:icons/<set>/<name>` and `~icons/<set>/<name>`.
 - **Helper menu** - Floating "?" button (`HelperButton`) opening a small link menu: service status, support, blog.
-- **nav-button** - Shared Tailwind component class defined in `src/app.css` for the floating navigation buttons (hover scale, zinc colors).
+- **bento** - The 6-column project grid on `#projects`; `Card` `span` (2/3/4) sets footprint, collapses to one column on mobile.
+- **section tokens** - CSS variables in `src/app.css` (`--bg`, `--ink`, `--muted`, `--line`, `--surface*`, `--soft`, `--num`) flipped by `.dark`.
 - **Adapter** - SvelteKit deployment target. `adapter-cloudflare` only; Docker/ghcr publishing was removed.
 - **FOUC script** - Inline `<svelte:head>` script in `ThemeToggle` that applies the dark class before first paint to avoid a light flash.

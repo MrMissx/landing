@@ -1,18 +1,50 @@
 <script lang="ts">
-  import { SOCIAL_LINKS } from "../constants"
+  import { SOCIAL_LINKS } from "#lib/constants"
 </script>
 
-<section class="flex justify-evenly mx-10 my-3">
+<ul class="socials">
   {#each SOCIAL_LINKS as it (it.label)}
-    <a
-      href={it.link}
-      class={"text-zinc-600 dark:text-zinc-400 mx-2 w-8 md:w-10 h-8 md:h-10 " + it.hoverColor}
-      rel="noopener noreferrer nofollow"
-      target="_blank"
-      aria-label={it.label}
-      role="button"
-    >
-      <it.icon class="h-8 w-8 md:w-10 md:h-10" {...it.icon} />
-    </a>
+    <li>
+      <a href={it.link} rel="noopener noreferrer nofollow" target="_blank">
+        {it.label}<span aria-hidden="true">↗</span>
+      </a>
+    </li>
   {/each}
-</section>
+</ul>
+
+<style>
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    list-style: none;
+  }
+  a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    transition: background 0.2s;
+  }
+  a span {
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+  a:hover {
+    background: var(--surface-2);
+  }
+
+  @media (max-width: 820px) {
+    a {
+      padding: 0.5rem 1rem;
+    }
+  }
+</style>

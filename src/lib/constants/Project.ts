@@ -9,34 +9,41 @@ interface Project {
 export const PROJECT: Project[] = [
   {
     title: "Stashbin",
-    description: "Simple and free pastebin service",
+    description: "A simple, free pastebin service for those quick copy-paste moments.",
     stacks: ["Go", "htmx", "PostgreSQL"],
     url: "https://stashbin.xyz",
     source: "https://github.com/mrmissx/stashbin"
   },
   {
+    title: "Split Bill",
+    description: "Split a bill fairly among friends — quick, no fuss.",
+    stacks: ["SvelteKit", "Tailwind CSS", "Cloudflare Workers"],
+    url: "https://splitbill.mrmiss.dev",
+    source: "https://github.com/MrMissx/split-bill"
+  },
+  {
     title: "Landing Page",
-    description: "Personal landing page. The page you're currently on.",
+    description: "My personal landing page — the one you're reading right now.",
     stacks: ["Svelte kit", "Tailwind CSS"],
     url: "https://mrmiss.dev",
     source: "https://github.com/mrmissx/landing"
   },
   {
     title: "Anjani",
-    description: "Telegram management bot.",
+    description: "A Telegram management bot that helps keep groups running smoothly.",
     stacks: ["Python", "Mongo DB"],
     url: "https://t.me/dAnjani_bot",
     source: "https://github.com/userbotindo/anjani"
   },
   {
     title: "userbotindo.com",
-    description: "Userbotindo website with dashboard integration to manage Anjani.",
+    description: "The userbotindo.com site, with a dashboard wired in to manage Anjani.",
     stacks: ["Next.js", "daisyUI"],
     url: "https://userbotindo.com"
   },
   {
     title: "Telegram Forwarder",
-    description: "Bot to forward message form channel/group.",
+    description: "A Telegram bot that forwards messages from channels and groups.",
     stacks: ["Python"],
     url: "https://github.com/mrmissx/Telegram_Forwarder",
     source: "https://github.com/mrmissx/Telegram_Forwarder"
@@ -44,7 +51,7 @@ export const PROJECT: Project[] = [
   {
     title: "Spam Detection API",
     description:
-      "API for Spam Detection that specifically trained on Telegram messages to detect and prevent spam message.",
+      "A spam-detection API trained on real Telegram messages to catch and block spam before it lands.",
     stacks: ["Python", "PostgreSQL"],
     url: "https://github.com/userbotindo/api-docs"
   }

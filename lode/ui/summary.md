@@ -1,47 +1,53 @@
 # UI Overview
 
-Styling stack and shared visual language of the site.
+Styling stack and shared visual language of the site: minimal monochrome editorial, single-page scroll.
 
 ## Stack
 
-Tailwind CSS **v4** (CSS-first, via the `@tailwindcss/vite` plugin in `vite.config.ts`) + optional SCSS in components. There is no `tailwind.config.js` or `postcss.config.js`. Global styles live in `src/app.css`; brand tokens are declared in `@theme`:
+Tailwind CSS **v4** (via the `@tailwindcss/vite` plugin) is present, but the design system itself is plain CSS custom properties declared in `src/app.css`:
 
 ```css
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --color-primary-light: #f5f5f5;
-  --color-primary-dark: #212121;
+:root {
+  --bg: #f3f1ea;
+  --ink: #1c1a17;
+  --muted: #75705f;
+  --line: #dedad0;
+  --surface: #ffffff;
+  --surface-2: #e9e5db;
+  --surface-3: #ece9e0;
+  --soft: #b3ac9c;
+  --num: #a49d8e;
+}
+:root.dark {
+  --bg: #121110;
+  --ink: #ece9e1;
+  --muted: #9a9488;
+  --line: #2b2823;
+  --surface: #1a1917;
+  --surface-2: #24221e;
+  --surface-3: #1e1c19;
+  --soft: #857f71;
+  --num: #8d8677;
 }
 ```
 
-These `--color-*` tokens generate `text-primary-light`, `bg-primary-dark`, etc. (used by the layout and helper menu).
-
 ## Global tokens (`src/app.css`)
 
-- Fonts: **Plus Jakarta Sans** (body) and **Bebas Neue**, loaded from Google Fonts via `@import`.
-- `body`: `bg-zinc-100 dark:bg-zinc-900`; `p`: zinc text that flips in dark mode.
-- `.nav-button` component class (in `@layer base`) shared by `NavigationButton`, `ScrollHome`, `HelperButton`: `hover:scale-125 transform transition-all duration-300 ease-in-out`, zinc-500/zinc-400 with hover accent, transparent tap highlight.
-- Custom thin rounded `::-webkit-scrollbar` (`#cad0d3` thumb, `#a8b5b8` on hover).
-- `html { scroll-behavior: smooth }`.
+- Fonts: **Bricolage Grotesque** (body, wght 300–800) and **JetBrains Mono** (mono labels), Google Fonts via `@import`.
+- Utility classes: `.mono` (uppercase 0.68rem mono labels), `.wrap` (max-width 78rem, fluid padding).
+- `section[id] { scroll-margin-top: 5rem }` (8.5rem ≤820px) for the fixed header.
+- Custom `:focus-visible` ring (2px ink), `::selection` using surface-2, reduced-motion media query kills smooth scroll and animations.
+- Light/dark swap is purely token-based (`.dark` on `:root`); no `dark:` utilities in the new components.
 
 ## Motion conventions
 
-Page/section entrances use `svelte/transition` primitives with a consistent stagger ramp:
-
-```svelte
-<section in:slide out:fly class="flex justify-center items-center h-screen ...">
-  <h2 in:slide={{ delay: 300 }} ...>
-  <div in:slide={{ delay: 500 }} ...>
-```
-
-- `in:slide`/`out:fly` on top-level sections; `scale` for pop-ins (`HelperButton` menu, blog button).
-- Delays ramp roughly 300→1300ms; keep new sections inside this rhythm.
+- Hero/about text uses `in:fade` from `svelte/transition` (subtle, 300ms); no large slides.
+- Card hover lifts 4px; nav has scroll-spy `.on` state; hero/about copy uses `in:fade`.
+- `prefers-reduced-motion` disables all of the above globally.
 
 ## Layout composition
 
-All pages are full-viewport, centered flex sections (`h-screen` or `min-h-screen`, `mx-10 md:mx-20`, `text-center`). Floating chrome (theme toggle, home scroll, prev/next, helper menu) is mounted globally by the layout — see [ui/components.md](components.md).
+Single page: `#home` hero (badge, h1, bio, soft facts card with `dl`), then `#about` (expanded prose + stat card), `#stack` (chips), `#projects` (6-column bento; single column ≤820px), `#support` (soft thanks card + BTC/ETH `dl` wallet cards with copy buttons), contact CTA, then layout footer. The fixed pill header (brand, anchor nav, theme toggle) stacks into two rows on mobile with horizontally scrollable nav. Semantic landmarks: skip link → `<main id="content">`, `<header>`, `<nav aria-label="Sections">`, sections labelled via `aria-labelledby`, `<article>` per project, `<aside>` for hero facts, `<footer>`; project list is a `<ul>`, wallets a `<dl>`.
 
 ## Theming
 
