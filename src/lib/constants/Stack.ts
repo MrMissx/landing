@@ -110,11 +110,11 @@ export const STACKS: Stack[] = [
   {
     label: "Oh My Pi",
     icon: Omp,
-    url: "https://github.com/can1357/oh-my-pi"
+    url: "https://omp.sh"
   },
   {
     label: "9Router",
     icon: NineRouter,
-    url: "https://9router.mrmisslab.my.id"
+    url: "https://9router.com"
   }
 ]
