@@ -16,8 +16,9 @@
     1: { variant: "b", span: 3 },
     2: { variant: "c", span: 4 },
     3: { variant: "plain", span: 2 },
-    4: { variant: "plain", span: 4 },
-    5: { variant: "a", span: 2 }
+    4: { variant: "plain", span: 2 },
+    5: { variant: "plain", span: 2 },
+    6: { variant: "a", span: 2 }
   }
 
   let copied = $state("")

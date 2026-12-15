@@ -15,6 +15,13 @@ export const PROJECT: Project[] = [
     source: "https://github.com/mrmissx/stashbin"
   },
   {
+    title: "Split Bill",
+    description: "Split a bill fairly among friends — quick, no fuss.",
+    stacks: ["SvelteKit", "Tailwind CSS", "Cloudflare Workers"],
+    url: "https://splitbill.mrmiss.dev",
+    source: "https://github.com/MrMissx/split-bill"
+  },
+  {
     title: "Landing Page",
     description: "My personal landing page — the one you're reading right now.",
     stacks: ["Svelte kit", "Tailwind CSS"],
