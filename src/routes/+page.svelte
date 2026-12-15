@@ -103,10 +103,11 @@
           together and keeping them running smoothly.
         </p>
         <p>
-          Wanna see what I'm up to? My <a href="https://blog.mrmiss.dev">blog</a> is where I post
-          notes and experiments. And if you'd rather just say hi, feel free to reach out — contact
-          info's on the <a href="#home">home page</a>. Always happy to talk shop, swap ideas, or
-          hear about whatever you're building.
+          Wanna see what I'm up to? My <a href="https://blog.mrmiss.dev">blog</a> is where I write
+          about whatever catches my attention — sometimes tech, often just random thoughts. And if
+          you'd rather just say hi, feel free to reach out — contact info's on the
+          <a href="#home">home page</a>. Always happy to talk shop, swap ideas, or hear about
+          whatever you're building.
         </p>
       </div>
       <p class="stat">
