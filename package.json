@@ -6,10 +6,11 @@
     "@iconify-json/ic": "^1.2.4",
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/uim": "^1.2.3",
-    "@sveltejs/adapter-cloudflare": "8.0.4",
+    "@sveltejs/adapter-cloudflare": "10.0.1",
     "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
+    "cf": "1.1.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-svelte": "3.24.1",
@@ -39,7 +40,9 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "lint": "prettier --check . && eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "deploy": "vite build && cf deploy --prebuilt",
+    "deploy:dry": "vite build && cf deploy --prebuilt --dry-run"
   },
   "type": "module",
   "trustedDependencies": [
