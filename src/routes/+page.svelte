@@ -137,7 +137,7 @@
         <span class="no" aria-hidden="true">03</span>
         <h2 id="projects-title">Featured projects</h2>
       </div>
-      <span class="r">six things I shipped</span>
+      <span class="r">things I shipped</span>
     </div>
     <ul class="bento">
       {#each PROJECT as it, i (it.title)}
