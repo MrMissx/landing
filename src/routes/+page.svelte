@@ -91,84 +91,28 @@
       <div class="aboutcopy" in:fade={{ duration: 300 }}>
         <p><b>Hey there — welcome in, and thanks for dropping by.</b></p>
         <p>
-          I'm a software engineer based in Indonesia. I work across the stack — frontend when it
-          needs doing, backend when I get my pick, and devops when the servers decide to act up.
+          I'm a software engineer based in Indonesia, and I'm comfortable wherever the work lands —
+          frontend when the design needs building, backend when I get to pick, and devops when the
+          servers decide to act up. Backend's where I feel most at home: APIs, bots, databases, and
+          the occasional late-night deploy I'll probably regret touching.
         </p>
         <p>
-          Curious what I'm building (or breaking) lately? My <a href="https://blog.mrmiss.dev">
-            blog
-          </a>'s the place for that. And if you'd rather just say hi, you can always reach me from
-          the <a href="#home">home page</a>.
+          My workflow these days leans heavily on vibe coding and AI maxxing — I prompt, the agents
+          do the typing, and I still read every diff before it ships. Mostly. It's a fun way to
+          build, and it frees me up for the parts I actually enjoy: figuring out how things fit
+          together and keeping them running smoothly.
         </p>
-        <div class="focus">
-          <h3 class="mono muted">Things I gravitate toward</h3>
-          <ol>
-            <li>
-              <span class="fno" aria-hidden="true">01</span>
-              <div>
-                <h4>Backend services</h4>
-                <p>APIs, bots, and the plumbing behind them — the part I pick first.</p>
-              </div>
-            </li>
-            <li>
-              <span class="fno" aria-hidden="true">02</span>
-              <div>
-                <h4>Servers &amp; deploys</h4>
-                <p>Docker, Traefik, and whatever it takes to keep things up and reachable.</p>
-              </div>
-            </li>
-            <li>
-              <span class="fno" aria-hidden="true">03</span>
-              <div>
-                <h4>Tools I'd use myself</h4>
-                <p>Small utilities and bots that scratch my own itch — like Stashbin.</p>
-              </div>
-            </li>
-            <li>
-              <span class="fno" aria-hidden="true">04</span>
-              <div>
-                <h4>Vibe coding &amp; AI maxxing</h4>
-                <p>
-                  Prompt, review, ship — the AI does the typing, I do the judging. (Yes, I still
-                  read the diffs.)
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-      <div class="side">
-        <p class="stat">
-          <span class="n">{STACKS.length}+</span>
-          tools I actually reach for on the daily — from Python and Go to Docker and Traefik.
+        <p>
+          Wanna see what I'm up to? My <a href="https://blog.mrmiss.dev">blog</a> is where I post
+          notes and experiments. And if you'd rather just say hi, feel free to reach out — contact
+          info's on the <a href="#home">home page</a>. Always happy to talk shop, swap ideas, or
+          hear about whatever you're building.
         </p>
-        <dl class="facts">
-          <div>
-            <dt>Based in</dt>
-            <dd>Jakarta, Indonesia</dd>
-          </div>
-          <div>
-            <dt>Focus</dt>
-            <dd>Backend · DevOps</dd>
-          </div>
-          <div>
-            <dt>Favourite part</dt>
-            <dd>Backend</dd>
-          </div>
-          <div>
-            <dt>Workflow</dt>
-            <dd>Vibe coding · AI maxxing</dd>
-          </div>
-          <div>
-            <dt>Writing</dt>
-            <dd>
-              <a href="https://blog.mrmiss.dev">
-                blog.mrmiss.dev <span aria-hidden="true">↗</span>
-              </a>
-            </dd>
-          </div>
-        </dl>
       </div>
+      <p class="stat">
+        <span class="n">{STACKS.length}+</span>
+        tools I actually reach for on the daily — from Python and Go to Docker and Traefik.
+      </p>
     </div>
   </div>
 </section>
@@ -429,6 +373,7 @@
     color: var(--muted);
     max-width: 38rem;
     margin-bottom: 1rem;
+    text-wrap: pretty;
   }
   .aboutgrid p b {
     color: var(--ink);
@@ -461,101 +406,6 @@
     color: var(--ink);
     margin-bottom: 0.4rem;
   }
-  .aboutcopy {
-    min-width: 0;
-  }
-  .focus {
-    margin-top: 2.2rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--line);
-  }
-  .focus h3 {
-    font-weight: 500;
-    margin-bottom: 0.4rem;
-  }
-  .focus ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .focus li {
-    display: grid;
-    grid-template-columns: 2.6rem 1fr;
-    gap: 0.6rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .focus li:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .fno {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--num);
-    padding-top: 0.25rem;
-  }
-  .focus h4 {
-    font-size: 1.02rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.15rem;
-  }
-  .aboutgrid .focus p {
-    font-size: 0.9rem;
-    margin-bottom: 0;
-    max-width: 34rem;
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-  .side {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .facts {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 1.2rem;
-    padding: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-  .facts div {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 0.6rem;
-  }
-  .facts div:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .facts dt {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 0.64rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .facts dd {
-    margin: 0;
-    font-weight: 600;
-    font-size: 0.88rem;
-    text-align: right;
-  }
-  .aboutgrid .facts a {
-    border-bottom: none;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .aboutgrid .facts a:hover {
-    text-decoration: underline;
-  }
-
   .bento {
     display: grid;
     grid-template-columns: repeat(6, 1fr);

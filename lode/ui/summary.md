@@ -47,7 +47,7 @@ Tailwind CSS **v4** (via the `@tailwindcss/vite` plugin) is present, but the des
 
 ## Layout composition
 
-Single page: `#home` hero (badge, h1, bio, soft facts card with `dl`), then `#about` (prose + "things I gravitate toward" list, stat + facts cards), `#stack` (chips), `#projects` (6-column bento; single column ≤820px), `#support` (soft thanks card + BTC/ETH `dl` wallet cards with copy buttons), contact CTA, then layout footer. The fixed pill header (brand, anchor nav, theme toggle) stacks into two rows on mobile with horizontally scrollable nav. Semantic landmarks: skip link → `<main id="content">`, `<header>`, `<nav aria-label="Sections">`, sections labelled via `aria-labelledby`, `<article>` per project, `<aside>` for hero facts, `<footer>`; project list is a `<ul>`, wallets a `<dl>`.
+Single page: `#home` hero (badge, h1, bio, soft facts card with `dl`), then `#about` (expanded prose + stat card), `#stack` (chips), `#projects` (6-column bento; single column ≤820px), `#support` (soft thanks card + BTC/ETH `dl` wallet cards with copy buttons), contact CTA, then layout footer. The fixed pill header (brand, anchor nav, theme toggle) stacks into two rows on mobile with horizontally scrollable nav. Semantic landmarks: skip link → `<main id="content">`, `<header>`, `<nav aria-label="Sections">`, sections labelled via `aria-labelledby`, `<article>` per project, `<aside>` for hero facts, `<footer>`; project list is a `<ul>`, wallets a `<dl>`.
 
 ## Theming
 

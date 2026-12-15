@@ -14,12 +14,9 @@ import Svelte from "#lib/assets/icons/svelte.svg"
 import Traefik from "#lib/assets/icons/traefik.svg"
 import TypeScript from "#lib/assets/icons/typescript.svg"
 import Tailwind from "#lib/assets/icons/tailwind.svg"
-import Claude from "#lib/assets/icons/ai-claude.svg"
-import Codex from "#lib/assets/icons/ai-codex.svg"
-import Copilot from "#lib/assets/icons/ai-githubcopilot.svg"
-import Gemini from "#lib/assets/icons/ai-googlegemini.svg"
-import Cursor from "#lib/assets/icons/ai-cursor.svg"
 import Hermes from "#lib/assets/icons/ai-hermes.svg"
+import Omp from "#lib/assets/icons/ai-omp.svg"
+import NineRouter from "#lib/assets/icons/ai-9router.svg"
 
 export interface Stack {
   label: string
@@ -106,33 +103,18 @@ export const STACKS: Stack[] = [
     url: "https://git-scm.com/"
   },
   {
-    label: "Claude Code",
-    icon: Claude,
-    url: "https://claude.com/claude-code"
-  },
-  {
-    label: "Codex",
-    icon: Codex,
-    url: "https://openai.com/codex/"
-  },
-  {
-    label: "GitHub Copilot",
-    icon: Copilot,
-    url: "https://github.com/features/copilot"
-  },
-  {
-    label: "Gemini",
-    icon: Gemini,
-    url: "https://gemini.google.com/"
-  },
-  {
-    label: "Cursor",
-    icon: Cursor,
-    url: "https://cursor.com/"
-  },
-  {
     label: "Hermes Agent",
     icon: Hermes,
     url: "https://hermes-agent.nousresearch.com/"
+  },
+  {
+    label: "Oh My Pi",
+    icon: Omp,
+    url: "https://github.com/can1357/oh-my-pi"
+  },
+  {
+    label: "9Router",
+    icon: NineRouter,
+    url: "https://9router.mrmisslab.my.id"
   }
 ]
