@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fly, slide, scale } from "svelte/transition"
-  import Social from "$lib/components/Social.svelte"
+  import Social from "#lib/components/Social.svelte"
 </script>
 
 <main

@@ -39,7 +39,7 @@ bun run format     # prettier --write .
 
 - Every external `<a>` uses `rel="noopener noreferer"` (+ `nofollow` for social links) and `target="_blank"`; every icon-only link has an `aria-label`.
 - All `<title>`/meta/OG/Twitter tags are owned by `src/routes/+layout.svelte` — pages don't set their own head, except `ThemeToggle`'s FOUC script and `Analytics`' gtag script.
-- Public env vars are read via `$env/dynamic/public` (`PUBLIC_BASE_URL`, `PUBLIC_GOOGLE_ANALYTICS`); see [app/summary.md](app/summary.md).
+- Public env vars are read via `$app/env/public` (declared in `src/env.ts`) (`PUBLIC_BASE_URL`, `PUBLIC_GOOGLE_ANALYTICS`); see [app/summary.md](app/summary.md).
 
 ## Lode discipline
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fade, blur } from "svelte/transition"
-  import { currentSection } from "$lib/stores"
+  import { currentSection } from "#lib/stores"
   import { onMount } from "svelte"
 
   onMount(() => {
