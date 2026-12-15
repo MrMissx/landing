@@ -4,7 +4,7 @@ How the SvelteKit app is wired: config, adapters, preprocessing, environment, an
 
 ## Build configuration
 
-SvelteKit config lives in `vite.config.ts` (`sveltekit({ preprocess, adapter })`); there is no `svelte.config.js` since SvelteKit 3. The adapter is **`@sveltejs/adapter-cloudflare`** and the build output `/ .cloudflare` is git- and lint-ignored. Cloudflare is the sole deploy target.
+SvelteKit config lives in `vite.config.ts` (`sveltekit({ preprocess, adapter })`); there is no `svelte.config.js` since SvelteKit 3. The adapter is **`@sveltejs/adapter-cloudflare`** v10, which builds a Cloudflare Worker with static assets (Cloudflare Pages is no longer supported by the adapter). The Worker name (`landing`), compatibility date, and custom domains (`mrmiss.dev`, `www.mrmiss.dev`) live in `cloudflare.config.ts`; the build output `.cloudflare/` is git- and lint-ignored. Deploy with `bun run deploy` (`vite build && cf deploy --prebuilt`).
 
 Scripts are preprocessed with **`vitePreprocess()`** from `@sveltejs/vite-plugin-svelte`; it delegates TS and `<style lang="scss">`/CSS handling to Vite's pipeline (sass uses its modern compiler by default).
 
@@ -15,7 +15,8 @@ graph TD
     CH[children] --- SH[ScrollHome]
     NB[NavigationButton] --- HB[HelperButton]
   end
-  L[vite.config.ts] -->|adapter| CF[Cloudflare]
+  L[vite.config.ts] -->|adapter| CF[Cloudflare Worker]
+  C[cloudflare.config.ts] -->|name/domains| CF
   CSS[app.css] --> Layout
   E[$app/env/public] --> A
   E --> SEO[OG/Twitter meta]
