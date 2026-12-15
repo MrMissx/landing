@@ -30,7 +30,7 @@ Picks `iconDark` over `icon` when `$isDarkMode`; renders `<img src={...}>` from 
 
 ### Card
 
-Props: `{ title, description, url, source?, stacks, variant?, wide?, span? }`. `variant` (`a`/`b`/`c`/`plain`) picks a surface tone; `span` (2/3/4) and `wide` control the bento footprint (6-column grid on desktop, single column ≤820px). `getParsedSource()` shortens GitHub URLs to `owner/repo`.
+Props: `{ title, description, url, source?, stacks, variant?, span? }`. Root is a `<li class="cell s{span}">` wrapping an `<article>` tile; `variant` (`a`/`b`/`c`/`plain`) picks a surface tone, `span` (2/3/4) controls the 6-column bento footprint on desktop (single column ≤820px). Tags are a `<ul>`; `getParsedSource()` shortens GitHub URLs to `owner/repo`.
 
 ## Invariants
 

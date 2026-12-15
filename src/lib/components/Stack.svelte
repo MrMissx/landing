@@ -9,21 +9,29 @@
   }
 </script>
 
-<div class="stackwrap">
+<ul class="stackwrap">
   {#each STACKS as it (it.label)}
-    <a class="chip" href={it.url} rel="noopener noreferrer" target="_blank" aria-label={it.label}>
-      <img class="ic" src={getIcon(it)} alt="" aria-hidden="true" />
-      <span>{it.label}</span>
-      <i aria-hidden="true"></i>
-    </a>
+    <li>
+      <a class="chip" href={it.url} rel="noopener noreferrer" target="_blank">
+        <img class="ic" src={getIcon(it)} alt="" aria-hidden="true" />
+        <span>{it.label}</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </li>
   {/each}
-</div>
+</ul>
 
 <style>
   .stackwrap {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    list-style: none;
   }
   .chip {
     border: 1px solid var(--line);

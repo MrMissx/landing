@@ -42,12 +42,12 @@ Tailwind CSS **v4** (via the `@tailwindcss/vite` plugin) is present, but the des
 ## Motion conventions
 
 - Hero/about text uses `in:fade` from `svelte/transition` (subtle, 300ms); no large slides.
-- Ticker marquee is a CSS `translateX(-50%)` loop; card hover lifts 4px; nav has scroll-spy `.on` state.
+- Card hover lifts 4px; nav has scroll-spy `.on` state; hero/about copy uses `in:fade`.
 - `prefers-reduced-motion` disables all of the above globally.
 
 ## Layout composition
 
-Single page: `#home` hero + ticker, then `#about` (two-col with stat card), `#stack` (chips), `#projects` (6-column bento; single column ≤820px), `#support` (soft card + wallet cards), contact CTA, then layout footer. The fixed pill header (brand, anchor nav, theme toggle) stacks into two rows on mobile with horizontally scrollable nav.
+Single page: `#home` hero (badge, h1, bio, soft facts card with `dl`), then `#about` (two-col with stat card), `#stack` (chips), `#projects` (6-column bento; single column ≤820px), `#support` (soft thanks card + BTC/ETH `dl` wallet cards with copy buttons), contact CTA, then layout footer. The fixed pill header (brand, anchor nav, theme toggle) stacks into two rows on mobile with horizontally scrollable nav. Semantic landmarks: skip link → `<main id="content">`, `<header>`, `<nav aria-label="Sections">`, sections labelled via `aria-labelledby`, `<article>` per project, `<aside>` for hero facts, `<footer>`; project list is a `<ul>`, wallets a `<dl>`.
 
 ## Theming
 

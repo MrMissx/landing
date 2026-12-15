@@ -4,6 +4,44 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://mrmiss.dev/#person",
+            "name": "Gaung Ramadhan",
+            "alternateName": "Mr.Miss",
+            "url": "https://mrmiss.dev/",
+            "jobTitle": "Software Engineer",
+            "email": "mailto:hi@mrmiss.dev",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Jakarta",
+              "addressCountry": "ID"
+            },
+            "knowsAbout": ["Software Engineering", "Backend Development", "DevOps"],
+            "sameAs": [
+              "https://github.com/MrMissx",
+              "https://t.me/MrMissx",
+              "https://www.linkedin.com/in/gaungr",
+              "https://instagram.com/gaungrb",
+              "https://blog.mrmiss.dev"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://mrmiss.dev/#website",
+            "url": "https://mrmiss.dev/",
+            "name": "Gaung Ramadhan",
+            "author": { "@id": "https://mrmiss.dev/#person" }
+          }
+        ]
+      }
+    </script>
     %sveltekit.head%
   </head>
 

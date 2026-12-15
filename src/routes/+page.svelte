@@ -33,83 +33,89 @@
   }
 </script>
 
-<section class="hero" id="home">
+<section class="hero" id="home" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="topl">
-      <span class="tag mono"><i></i> Software engineer · Jakarta, ID</span>
-      <span class="mono muted">Portfolio 2026 — v4</span>
+      <p class="tag mono"><i aria-hidden="true"></i> Software engineer · Jakarta, ID</p>
     </div>
-    <h1>
+    <h1 id="hero-title">
       Gaung<br />
       <span class="l2"><em>Ramadhan</em><span class="pill">aka Mr.Miss</span></span>
     </h1>
     <div class="row2">
       <div>
         <p class="bio">
-          <b>Frontend to backend</b> — backend's my favorite, and I'm no stranger to devops. Creating
-          bugs and breaking things every day.
+          <b>Software engineer</b> who's comfortable from frontend all the way to backend — backend's
+          my favorite, and I'm no stranger to devops. I spend my days building things, breaking them,
+          then fixing them again.
         </p>
         <Social />
       </div>
-      <div class="infocard">
-        <div class="mono muted">Currently</div>
-        <div class="big">Building things,<br />breaking things.</div>
-        <div class="grid">
-          <div>Role<b>Software Engineer</b></div>
-          <div>Focus<b>Backend · DevOps</b></div>
-          <div>Timezone<b>UTC+7</b></div>
-          <div>Status<b>Open to work</b></div>
-        </div>
-        <a href="https://blog.mrmiss.dev">Read the blog ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="ticker" aria-hidden="true">
-    <div>
-      <span>Software engineer <b>✳</b></span><span>Backend &amp; DevOps <b>✳</b></span><span>
-        Jakarta, Indonesia <b>✳</b>
-      </span><span>Open to work <b>✳</b></span><span>Software engineer <b>✳</b></span><span>
-        Backend &amp; DevOps <b>✳</b>
-      </span><span>Jakarta, Indonesia <b>✳</b></span><span>Open to work <b>✳</b></span>
+      <aside class="infocard" aria-label="Quick facts">
+        <p class="mono muted">Currently</p>
+        <p class="big">Building things,<br />breaking things.</p>
+        <dl class="grid">
+          <div>
+            <dt>Role</dt>
+            <dd>Software Engineer</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Backend · DevOps</dd>
+          </div>
+          <div>
+            <dt>Mood</dt>
+            <dd>Shipping, then breaking it.</dd>
+          </div>
+          <div>
+            <dt>Excuse</dt>
+            <dd>Works on my machine.</dd>
+          </div>
+        </dl>
+        <a href="https://blog.mrmiss.dev">Read the blog <span aria-hidden="true">↗</span></a>
+      </aside>
     </div>
   </div>
 </section>
 
-<section id="about">
+<section id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="shead">
       <div class="l">
-        <span class="no">01</span>
-        <h2>About me</h2>
+        <span class="no" aria-hidden="true">01</span>
+        <h2 id="about-title">About me</h2>
       </div>
-      <span class="r">who is gaung?</span>
+      <span class="r">a little about me</span>
     </div>
     <div class="aboutgrid">
       <div in:fade={{ duration: 300 }}>
-        <p><b>Hi there — greetings, thanks for dropping by.</b></p>
+        <p><b>Hey there — welcome in, and thanks for dropping by.</b></p>
         <p>
-          I'm a Software Engineer from Indonesia. From frontend to backend, I've got it covered.
-          Backend's my favorite, and I'm no stranger to devops.
+          I'm a software engineer based in Indonesia. I work across the stack — frontend when it
+          needs doing, backend when I get my pick, and devops when the servers decide to act up.
         </p>
         <p>
-          Wanna see what I'm up to? Check out my <a href="https://blog.mrmiss.dev">blog</a>. Feel
-          free to reach out — contact info's on the <a href="#home">home page</a>.
+          Curious what I'm building (or breaking) lately? My <a href="https://blog.mrmiss.dev">
+            blog
+          </a>'s the place for that. And if you'd rather just say hi, you can always reach me from
+          the
+          <a href="#home">home page</a>.
         </p>
       </div>
-      <div class="stat">
-        <div class="n">{STACKS.length}+</div>
-        <p>tools in my everyday stack — from Python and Go to Docker and Traefik.</p>
-      </div>
+      <p class="stat">
+        <span class="n">{STACKS.length}+</span>
+        tools I actually reach for on the daily — from Python and Go to Docker and Traefik.
+      </p>
     </div>
   </div>
 </section>
 
-<section id="stack">
+<section id="stack" aria-labelledby="stack-title">
   <div class="wrap">
     <div class="shead">
       <div class="l">
-        <span class="no">02</span>
-        <h2>My tech stack</h2>
+        <span class="no" aria-hidden="true">02</span>
+        <h2 id="stack-title">My tech stack</h2>
       </div>
       <span class="r">what I use daily</span>
     </div>
@@ -117,66 +123,64 @@
   </div>
 </section>
 
-<section id="projects">
+<section id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <div class="shead">
       <div class="l">
-        <span class="no">03</span>
-        <h2>Featured projects</h2>
+        <span class="no" aria-hidden="true">03</span>
+        <h2 id="projects-title">Featured projects</h2>
       </div>
       <span class="r">six things I shipped</span>
     </div>
-    <div class="bento">
+    <ul class="bento">
       {#each PROJECT as it, i (it.title)}
         <Card {...it} variant={TILE[i]?.variant ?? "plain"} span={TILE[i]?.span ?? 2} />
       {/each}
-    </div>
+    </ul>
   </div>
 </section>
 
-<section id="support">
+<section id="support" aria-labelledby="support-title">
   <div class="wrap">
     <div class="shead">
       <div class="l">
-        <span class="no">04</span>
-        <h2>Support me</h2>
+        <span class="no" aria-hidden="true">04</span>
+        <h2 id="support-title">Support me</h2>
       </div>
-      <span class="r">pays the server bills</span>
+      <span class="r">keeps the server bills paid</span>
     </div>
     <div class="sup">
       <div class="card soft">
-        <div>
-          <div class="mono muted">Thanks for stopping by</div>
-          <p class="lead">
-            Your support helps keep my projects running — and, yes, it even pays my server bills.
-            Every little bit counts.
-          </p>
-        </div>
-        <div class="links">
-          <a href="https://saweria.co/mrmiss" rel="nofollow" target="_blank">Saweria ↗</a>
-          <a href="https://www.paypal.me/gaungr" rel="nofollow" target="_blank">PayPal ↗</a>
-        </div>
+        <p class="mono muted">Thanks for stopping by</p>
+        <p class="lead">
+          If you like what I put out, a little support helps keep these projects running — and, yes,
+          it genuinely goes toward the server bills. Every bit counts.
+        </p>
       </div>
-      {#each WALLETS as w (w.label)}
-        <div class="card">
-          <span class="mono muted">{w.label}</span>
-          <span class="addr">{w.address}</span>
-          <button class="copy" onclick={() => copy(w.address, w.label)}>
-            {copied === w.label ? "Copied ✓" : "Copy address"}
-          </button>
-        </div>
-      {/each}
-      <span class="sr" aria-live="polite">{copied ? `${copied} address copied` : ""}</span>
+      <dl class="wallets">
+        {#each WALLETS as w (w.label)}
+          <div class="card">
+            <dt class="mono muted">{w.label}</dt>
+            <dd><code class="addr">{w.address}</code></dd>
+            <dd>
+              <button type="button" class="copy" onclick={() => copy(w.address, w.label)}>
+                {copied === w.label ? "Copied ✓" : "Copy address"}
+              </button>
+            </dd>
+          </div>
+        {/each}
+      </dl>
     </div>
+    <p class="sr" aria-live="polite">{copied ? `${copied} address copied` : ""}</p>
   </div>
 </section>
 
-<section class="ctaWrap">
+<section class="ctaWrap" aria-labelledby="cta-title">
   <div class="wrap">
     <div class="fcta">
-      <div class="mono muted">Say hello — don't be a stranger</div>
-      <h2>Let's build<br />something.</h2>
-      <a class="btn" href="mailto:hi@mrmiss.dev">hi@mrmiss.dev ↗</a>
+      <p class="mono muted">Say hello — don't be a stranger</p>
+      <h2 id="cta-title">Let's build<br />something.</h2>
+      <a class="btn" href="mailto:hi@mrmiss.dev">hi@mrmiss.dev <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -195,14 +199,11 @@
   }
 
   .hero {
-    padding: clamp(7.5rem, 14vh, 10rem) 0 2.5rem;
+    padding: clamp(7.5rem, 14vh, 10rem) 0 1rem;
   }
   .topl {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
     margin-bottom: 1.2rem;
-    flex-wrap: wrap;
   }
   .tag {
     display: inline-flex;
@@ -239,15 +240,15 @@
     color: var(--num);
   }
   h1 .pill {
-    font-size: clamp(0.75rem, 1.4vw, 1.1rem);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: clamp(0.95rem, 2.1vw, 1.55rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
     text-transform: none;
     background: var(--surface-2);
     border: 1px solid var(--line);
     color: var(--ink);
     border-radius: 999px;
-    padding: 0.35em 0.8em;
+    padding: 0.4em 0.85em;
     line-height: 1;
     transform: rotate(3deg);
     display: inline-block;
@@ -262,7 +263,7 @@
   .bio {
     font-size: clamp(1rem, 1.5vw, 1.15rem);
     color: var(--muted);
-    max-width: 32rem;
+    max-width: 34rem;
     margin-bottom: 1.4rem;
   }
   .bio b {
@@ -290,16 +291,17 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.8rem;
-    font-size: 0.75rem;
     border-top: 1px solid var(--line);
     padding-top: 1rem;
+  }
+  .infocard dt {
+    font-size: 0.72rem;
     color: var(--muted);
   }
-  .infocard .grid b {
-    display: block;
+  .infocard dd {
     font-weight: 700;
     font-size: 0.9rem;
-    margin-top: 0.15rem;
+    margin: 0.15rem 0 0;
     color: var(--ink);
   }
   .infocard a {
@@ -314,34 +316,6 @@
   }
   .infocard a:hover {
     transform: translateY(-2px);
-  }
-
-  .ticker {
-    border-block: 1px solid var(--line);
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 0.6rem 0;
-    margin-top: 2.5rem;
-  }
-  .ticker div {
-    display: inline-block;
-    animation: slide 28s linear infinite;
-    font-weight: 700;
-    font-size: 0.92rem;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-  }
-  .ticker span {
-    padding: 0 1.2rem;
-  }
-  .ticker b {
-    color: var(--soft);
-    font-weight: 500;
-  }
-  @keyframes slide {
-    to {
-      transform: translateX(-50%);
-    }
   }
 
   section {
@@ -405,7 +379,7 @@
   .aboutgrid a:hover {
     border-color: var(--ink);
   }
-  .stat {
+  .aboutgrid .stat {
     background: var(--surface-2);
     border: 1px solid var(--line);
     border-radius: 1.2rem;
@@ -414,21 +388,22 @@
     height: max-content;
   }
   .stat .n {
+    display: block;
     font-size: clamp(2.4rem, 4.5vw, 3.6rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     line-height: 0.9;
-  }
-  .stat p {
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin-top: 0.4rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
   }
 
   .bento {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
 
   .sup {
@@ -443,40 +418,25 @@
     padding: 1.4rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.6rem;
   }
   .card.soft {
     background: var(--surface-2);
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    gap: 0.4rem;
   }
   .lead {
-    margin-top: 0.5rem;
     font-size: 1.02rem;
-    max-width: 28rem;
+    max-width: 44rem;
   }
-  .card.soft .links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
+  .wallets {
+    display: contents;
   }
-  .card.soft .links a {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 0.7rem 1rem;
-    font-weight: 700;
-    text-align: center;
-    transition:
-      background 0.2s,
-      color 0.2s;
+  .card dt {
+    font-size: 0.68rem;
   }
-  .card.soft .links a:hover {
-    background: var(--ink);
-    color: var(--bg);
+  .card dd {
+    margin: 0;
   }
   .addr {
     font-size: 0.82rem;
@@ -558,9 +518,6 @@
       grid-template-columns: 1fr;
     }
     .sup {
-      grid-template-columns: 1fr;
-    }
-    .card.soft {
       grid-template-columns: 1fr;
     }
   }

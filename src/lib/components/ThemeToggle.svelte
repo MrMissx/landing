@@ -27,7 +27,7 @@
   </script>
 </svelte:head>
 
-<button class="dot" onclick={toggle} aria-label="Toggle color theme">
+<button type="button" class="dot" onclick={toggle} aria-label="Toggle color theme">
   {#if $isDarkMode}
     <svg
       viewBox="0 0 24 24"

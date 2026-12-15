@@ -2,19 +2,27 @@
   import { SOCIAL_LINKS } from "#lib/constants"
 </script>
 
-<div class="socials">
+<ul class="socials">
   {#each SOCIAL_LINKS as it (it.label)}
-    <a href={it.link} rel="noopener noreferrer nofollow" target="_blank" aria-label={it.label}>
-      {it.label}<span aria-hidden="true">↗</span>
-    </a>
+    <li>
+      <a href={it.link} rel="noopener noreferrer nofollow" target="_blank">
+        {it.label}<span aria-hidden="true">↗</span>
+      </a>
+    </li>
   {/each}
-</div>
+</ul>
 
 <style>
   .socials {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    list-style: none;
   }
   a {
     border: 1px solid var(--line);

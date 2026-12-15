@@ -9,7 +9,8 @@
 
   let { children } = $props()
 
-  const DESCRIPTION = "Visit my personal site for my portfolio and blog posts."
+  const DESCRIPTION =
+    "Gaung Ramadhan (Mr.Miss) — software engineer in Jakarta working across frontend, backend, and devops. Projects, writing, and ways to get in touch."
   const TWITTER_HANDLE = "@mrmissx"
   const name = "Gaung Ramadhan"
 
@@ -71,6 +72,8 @@
 </svelte:head>
 <Analytics />
 
+<a class="skip" href="#content">Skip to content</a>
+
 <header class:shrunk>
   <div class="wrap">
     <div class="pill">
@@ -92,7 +95,9 @@
   </div>
 </header>
 
-{@render children()}
+<main id="content" tabindex="-1">
+  {@render children()}
+</main>
 
 <footer>
   <div class="wrap fbar">
@@ -115,6 +120,22 @@
   }
   header.shrunk {
     padding: 0.4rem 0;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 0.6rem 0;
+  }
+  .skip:focus {
+    left: 0;
+  }
+  main:focus {
+    outline: none;
   }
   .pill {
     display: flex;
