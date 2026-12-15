@@ -42,7 +42,7 @@ export const SOCIAL_LINKS = [
 ## `STACKS` — `Stack.ts`
 
 ```ts
-import Docker from "$lib/assets/icons/docker.svg" // static SVG asset → URL string
+import Docker from "#lib/assets/icons/docker.svg" // static SVG asset → URL string
 export interface Stack {
   label: string
   icon: string // SVG asset URL

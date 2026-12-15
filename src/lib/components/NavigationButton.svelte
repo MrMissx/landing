@@ -5,8 +5,8 @@
   import FaCaretRight from "virtual:icons/mdi/menu-right"
   import FaCaretLeft from "virtual:icons/mdi/menu-left"
 
-  import { currentSection } from "$lib/stores"
-  import { MAIN_PAGE } from "$lib/constants"
+  import { currentSection } from "#lib/stores"
+  import { MAIN_PAGE } from "#lib/constants"
 
   let navButtonDisabled = $state([true, false])
   const max = MAIN_PAGE.length

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { currentSection } from "$lib/stores"
+  import { currentSection } from "#lib/stores"
   import { goto } from "$app/navigation"
 
   import UimAngleDoubleLeft from "~icons/uim/angle-double-left"

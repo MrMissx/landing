@@ -1,8 +1,8 @@
 <script lang="ts">
   import { slide, fly } from "svelte/transition"
 
-  import { currentSection } from "$lib/stores"
-  import Stack from "$lib/components/Stack.svelte"
+  import { currentSection } from "#lib/stores"
+  import Stack from "#lib/components/Stack.svelte"
 
   function goToFirst() {
     currentSection.update(() => 0)
@@ -30,8 +30,10 @@
         Feel free to reach out - contact info's on the <a
           class="text-blue-500 hover:underline"
           href="/"
-          onclick={goToFirst}>home page</a
-        >.
+          onclick={goToFirst}
+        >
+          home page
+        </a>.
       </p>
     </div>
     <div in:slide={{ delay: 800 }}>

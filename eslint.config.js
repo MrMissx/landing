@@ -3,7 +3,6 @@ import prettier from "eslint-config-prettier"
 import svelte from "eslint-plugin-svelte"
 import globals from "globals"
 import ts from "typescript-eslint"
-import svelteConfig from "./svelte.config.js"
 
 export default ts.config(
   js.configs.recommended,
@@ -23,8 +22,7 @@ export default ts.config(
     languageOptions: {
       parserOptions: {
         parser: ts.parser,
-        extraFileExtensions: [".svelte"],
-        svelteConfig
+        extraFileExtensions: [".svelte"]
       }
     }
   },
@@ -36,6 +34,14 @@ export default ts.config(
     }
   },
   {
-    ignores: ["node_modules/**", ".svelte-kit/**", "build/**", "package/**", ".env", ".env.*"]
+    ignores: [
+      "node_modules/**",
+      ".svelte-kit/**",
+      "build/**",
+      "package/**",
+      ".cloudflare/**",
+      ".env",
+      ".env.*"
+    ]
   }
 )
