@@ -4,13 +4,14 @@ Route map of the site. The site is a **single page** with in-page section anchor
 
 ## Route map
 
-| Route      | Source                                  | Role                                                                             |
-| ---------- | --------------------------------------- | -------------------------------------------------------------------------------- |
-| `/`        | `src/routes/+page.svelte`               | One page: `#home` hero, `#about`, `#stack`, `#projects`, `#support`, contact CTA |
-| `/about`   | `src/hooks.server.ts` (301)             | Legacy redirect → `/#about`                                                      |
-| `/project` | `src/hooks.server.ts` (301)             | Legacy redirect → `/#projects`                                                   |
-| `/support` | `src/hooks.server.ts` (301)             | Legacy redirect → `/#support`                                                    |
-| `*` (404)  | `src/routes/[...notfound]/+page.svelte` | Catch-all; hook rewrites status to 404 and sets security headers                 |
+| Route      | Source                                  | Role                                                                              |
+| ---------- | --------------------------------------- | --------------------------------------------------------------------------------- |
+| `/`        | `src/routes/+page.svelte`               | One page: `#home` hero, `#about`, `#stack`, `#projects`, `#support`, contact CTA  |
+| `/about`   | `src/hooks.server.ts` (301)             | Legacy redirect → `/#about`                                                       |
+| `/project` | `src/hooks.server.ts` (301)             | Legacy redirect → `/#projects`                                                    |
+| `/support` | `src/hooks.server.ts` (301)             | Legacy redirect → `/#support`                                                     |
+| `/privacy` | `src/routes/privacy/+page.svelte`       | Privacy policy page (own URL, linked from the footer); covers Google API data use |
+| `*` (404)  | `src/routes/[...notfound]/+page.svelte` | Catch-all; hook rewrites status to 404 and sets security headers                  |
 
 ## Navigation contract
 

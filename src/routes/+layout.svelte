@@ -105,6 +105,7 @@
     <span class="links">
       <a href="https://blog.mrmiss.dev">blog.mrmiss.dev</a>
       <a href="https://status.mrmiss.dev">status.mrmiss.dev</a>
+      <a href="/privacy">privacy</a>
       <a href="mailto:hi@mrmiss.dev">hi@mrmiss.dev</a>
     </span>
   </div>
