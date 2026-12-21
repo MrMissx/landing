@@ -41,7 +41,7 @@
     </div>
     <h1 id="hero-title">
       Gaung<br />
-      <span class="l2"><em>Ramadhan</em><span class="pill">aka Mr.Miss</span></span>
+      <span class="l2"><em>Ramadhan</em><span class="pill">Mr.Miss</span></span>
     </h1>
     <div class="row2">
       <div>
