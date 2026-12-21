@@ -9,7 +9,8 @@ interface Project {
 export const PROJECT: Project[] = [
   {
     title: "Stashbin",
-    description: "A simple, free pastebin service for those quick copy-paste moments.",
+    description:
+      "An open-source pastebin with zero trust built in: optional browser encryption means the server can't read.",
     stacks: ["Go", "htmx", "PostgreSQL"],
     url: "https://stashbin.xyz",
     source: "https://github.com/mrmissx/stashbin"
